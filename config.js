@@ -1,0 +1,1 @@
+window.CFG = { URL: "https://ohfpojjypibfszupmhmk.supabase.co", KEY: "sb_publishable_2EB0YOP9rxbmcr8wEw7DwA_bittRpkp", BIBLE: "https://ohfpojjypibfszupmhmk.supabase.co/storage/v1/object/public/assets/" };
