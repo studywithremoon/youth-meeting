@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a2a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>اجتماع الشباب</title>
 <style>
 :root{--bg:#f7f3ea;--card:#fffdf8;--ink:#2a2230;--mut:#7a7080;--pri:#4a2a5c;--pri2:#6b3f82;--gold:#c9a24a;--ok:#2e7d4f;--okbg:#e6f3ea;--bad:#b4532a;--badbg:#fbeee6;--line:#e4e0d6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:17px;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;font-size:17px;line-height:1.7}
 header{background:linear-gradient(135deg,#3b2150,#5b3573 60%,#7a4a8f);box-shadow:0 4px 18px rgba(74,42,92,.35);border-bottom:2px solid var(--gold);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
 header h1{font-size:19px;margin:0}
 header button{background:none;border:0;color:#cfe3ea;font-size:14px;font-family:inherit}
@@ -42,9 +50,28 @@ a{color:var(--pri2);text-decoration:none}.ann{background:#fff4d6;border:1px soli
 .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:30px}
 .hidden{display:none}
 .q{border:1px dashed #cfc9bb;border-radius:12px;padding:10px;margin:10px 0}
+
+/* premium upgrades */
+body{background:linear-gradient(180deg,#f2ece0 0%,var(--bg) 320px) fixed}
+header{backdrop-filter:blur(6px)}
+header h1{font-weight:800;letter-spacing:.2px}
+.card:hover{transform:translateY(-2px)}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select,textarea:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(107,63,130,.14)}
+button.b{letter-spacing:.2px}
+#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(135deg,#3b2150,#5b3573 60%,#7a4a8f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
+#splash img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:18px;animation:spop .6s ease both}
+#splash .t{font-size:22px;font-weight:800}
+#splash .s{font-size:13px;opacity:.75;margin-top:6px}
+@keyframes spop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#splash.off{opacity:0;pointer-events:none}
+#toTop{position:fixed;bottom:18px;left:18px;z-index:60;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:2px solid var(--gold);font-size:19px;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(74,42,92,.4)}
+#toTop.show{display:flex}
+@media (display-mode: standalone){header{padding-top:calc(14px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
+<div id="splash"><img src="icon.svg" alt="" onerror="this.remove()"><div class="t">اجتماع الشباب</div><div class="s">بيفتح...</div></div>
 <header><div class="row"><img id="logo" src="logo.jpg" alt="" onerror="this.remove()"><h1 id="ttl">اجتماع الشباب</h1></div><button id="out" class="hidden">خروج</button></header>
 <main id="app"></main>
 <script src="config.js"></script>
@@ -71,7 +98,12 @@ const BB=CFG.BIBLE; const bcache={};
 async function chapterVerses(bk,ch){ const k=bk.code; if(!bcache[k]) bcache[k]=fetch(BB+bk.f,{cache:'force-cache'}).then(r=>r.json()); return ((await bcache[k])[ch-1])||[]; }
 async function getBooks(){ if(!books){books=await (await fetch(BB+'166-b-index.json',{cache:'force-cache'})).json(); books.forEach(b=>b.short=strip(b.name).replace(/^ال/,'ال'));} return books;}
 function setOut(){ $('#out').classList.toggle('hidden',!me&&!adm); }
-$('#out').onclick=()=>{me=null;adm=null;localStorage.removeItem('yt_me');sessionStorage.removeItem('yt_adm');route();};
+$('#out').onclick=()=>{me=null;adm=null;localStorage.removeItem('yt_me');sessionStorage.removeItem('yt_adm');route();
+addEventListener('load',()=>setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},350));
+setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},2500);
+const tt=document.createElement('button');tt.id='toTop';tt.textContent='↑';tt.setAttribute('aria-label','لفوق');document.body.appendChild(tt);
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});};
 function note(el,t,cls='err'){el.innerHTML=t?`<div class="${cls}">${t}</div>`:'';}
 
 /* ---------- routing ---------- */
