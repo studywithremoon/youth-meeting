@@ -98,12 +98,7 @@ const BB=CFG.BIBLE; const bcache={};
 async function chapterVerses(bk,ch){ const k=bk.code; if(!bcache[k]) bcache[k]=fetch(BB+bk.f,{cache:'force-cache'}).then(r=>r.json()); return ((await bcache[k])[ch-1])||[]; }
 async function getBooks(){ if(!books){books=await (await fetch(BB+'166-b-index.json',{cache:'force-cache'})).json(); books.forEach(b=>b.short=strip(b.name).replace(/^ال/,'ال'));} return books;}
 function setOut(){ $('#out').classList.toggle('hidden',!me&&!adm); }
-$('#out').onclick=()=>{me=null;adm=null;localStorage.removeItem('yt_me');sessionStorage.removeItem('yt_adm');route();
-addEventListener('load',()=>setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},350));
-setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},2500);
-const tt=document.createElement('button');tt.id='toTop';tt.textContent='↑';tt.setAttribute('aria-label','لفوق');document.body.appendChild(tt);
-addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
-tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});};
+$('#out').onclick=()=>{me=null;adm=null;localStorage.removeItem('yt_me');sessionStorage.removeItem('yt_adm');route();};
 function note(el,t,cls='err'){el.innerHTML=t?`<div class="${cls}">${t}</div>`:'';}
 
 /* ---------- routing ---------- */
@@ -432,5 +427,10 @@ async function adminMembers(){
   app.querySelectorAll('[data-dm]').forEach(a=>a.onclick=async ev=>{ev.preventDefault();if(confirm('حذف العضو ونتايجه؟')){await A('admin_delete_member',{p_name:a.dataset.dm});adminMembers();}});
 }
 route();
+addEventListener('load',()=>setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},350));
+setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.classList.add('off');},2500);
+const tt=document.createElement('button');tt.id='toTop';tt.textContent='↑';tt.setAttribute('aria-label','لفوق');document.body.appendChild(tt);
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
 </body></html>
