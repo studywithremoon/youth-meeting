@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://studywithremoon.goatcounter.com; connect-src 'self' https://ohfpojjypibfszupmhmk.supabase.co https://studywithremoon.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://studywithremoon.goatcounter.com; connect-src 'self' https://iteczyffjacaxernesqf.supabase.co https://studywithremoon.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -87,7 +87,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 const E={bad_login:'الاسم أو الكود مش مظبوط.',locked:'محاولات كتير غلط. جرّب كمان 10 دقايق.',name_taken:'الاسم ده موجود. أضف حرف أو اسم أبوك مثلاً.',bad_name:'اكتب اسمك (حرفين على الأقل).',bad_code:'الكود لازم يبقى 4 أرقام.',closed:'ده مقفول دلوقتي.',bad_meeting:'كود الاجتماع غلط. اسأل اللي واقف قدام.',need_location:'لازم تسمح بالموقع عشان تسجّل الحضور.',too_far:'مش باين إنك في مكان الاجتماع.',weak_code:'الكود ده سهل التخمين (أرقام متكررة أو متتالية). اختار 4 لـ 6 أرقام عشوائية.',bad_admin:'كود المسؤول غلط.',not_today:'القراءة دي مش لليوم.',bad_title:'اكتب عنوان.',full:'العدد اكتمل.',reg_closed:'التسجيل مقفول دلوقتي. لو معاك حساب سجّل دخولك، ولو لسه جديد اسأل المسؤول.',not_time:'تسجيل الحضور مش متاح في الوقت ده.'};
-const OFFLINE=true; /* backend project gone: no network calls, no console errors */
+const OFFLINE=false;
 async function rpc(fn,args){
   if(OFFLINE) throw new Error('offline');
   try{const r=await fetch(CFG.URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
@@ -223,7 +223,7 @@ async function reader(){
   const book=bk.find(b=>b.code===code); const cs=$('#cs'); cs.innerHTML=Array.from({length:book.n},(_,i)=>`<option value="${i+1}" ${i+1===ch?'selected':''}>${ar(i+1)}</option>`).join('');
   $('#bs').onchange=()=>{location.hash=`read?b=${$('#bs').value}&c=1`;}; cs.onchange=()=>{location.hash=`read?b=${code}&c=${cs.value}`;};
   const vs=await chapterVerses(book,ch);
-  $('#vs').innerHTML=`<h2>${esc(strip(book.name))} ${ar(ch)}</h2>`+vs.map((v,i)=>`<p><sup>${ar(i+1)}</sup>${esc(v)}</p>`).join('');
+  $('#vs').innerHTML=`<h2>${esc(strip(book.name))} ${ar(ch)}</h2>`+vs.map((v,i)=>`<p><sup>${ar(i+1)}</sup>${esc(v)}</p>`).join('')+'<p class="mut" style="font-size:13px">النص: ترجمة سميث وفان دايك (١٨٦٥)، ملك عام. بدون الأسفار القانونية الثانية.</p>';
   if(d&&d.today&&d.today.book===code&&!d.today.done) $('#rd').innerHTML=`<button class="b" id="done">خلّصت قراءة النهاردة ✓</button>`,
     $('#done').onclick=async()=>{try{await rpc('mark_read',{p_name:me.name,p_code:me.code,p_day:d.today.day});$('#rd').innerHTML='<div class="msg">تمام. ربنا يبارك فيك ✓</div>';}catch(e){alert(msg(e));}};
 }
